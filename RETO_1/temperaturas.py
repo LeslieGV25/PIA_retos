@@ -1,5 +1,5 @@
-#temperaturas = [18.5, 21.2, 19.8, 23.1, 25.4]
-temperaturas = [30.1, 31.5, 29.8, 32.0, 33.4, 28.5]
+temperaturas = [18.5, 21.2, 19.8, 23.1, 25.4]
+#temperaturas = [30.1, 31.5, 29.8, 32.0, 33.4, 28.5]
 
 print("=== INFORME DE TEMPERATURAS ===")
 print("Número de registros:", len(temperaturas))
@@ -53,6 +53,17 @@ for i in range(1, len(temperaturas)):
 print("Las veces que sube la temperatura:", dias_suben)
 
 
+print("\n=== ETIQUETAS ===")
+etiquetas = []
+for t in temperaturas:
+    if t < 20:
+        etiqueta = "frío"
+    elif t <= 25:
+        etiqueta = "templado"
+    else:
+        etiqueta = "calor"
+
+    etiquetas.append((str(t),etiqueta))
 
 
-        
+print(etiquetas)
