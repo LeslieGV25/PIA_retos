@@ -14,10 +14,19 @@ print("media:", round(media, 2))
 
 # Cuantos dias pasan de 20?
 dias_calidos = 0
+suma_calidos = 0
 for t in temperaturas:
-    if t> 20:
-        dias_calidos = dias_calidos +1
+    if t > 20:
+        dias_calidos += 1
+        suma_calidos += t
 print("Dias por encima de 20 grados:", dias_calidos)
+
+if dias_calidos > 0:
+    media_calidos = suma_calidos / dias_calidos
+    print("Media de los dias calidos:", round(media_calidos, 2))
+else:
+    print("No hay dias calidos.")
+
 
 # aviso si hay calor extremo
 if maxima > 30:
@@ -34,7 +43,7 @@ for i in range(1, len(temperaturas)):
 
     if diferencia > 0:
         tendencia = "🔺 sube"
-        dias_suben = dias_suben + 1
+        dias_suben += 1
     elif diferencia < 0:
         tendencia = "🔻 baja"
     else:
