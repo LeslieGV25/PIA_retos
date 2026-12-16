@@ -28,17 +28,21 @@ else:
 
 print("\n=== EVOLUCIÓN DÍA A DÍA ===")
 
+dias_suben = 0
 for i in range(1, len(temperaturas)):
     diferencia = temperaturas[i] - temperaturas[i - 1]
 
     if diferencia > 0:
         tendencia = "🔺 sube"
+        dias_suben = dias_suben + 1
     elif diferencia < 0:
         tendencia = "🔻 baja"
     else:
         tendencia = "➖ igual"
 
     print(f"Día {i} → Día {i+1}: {tendencia} ({round(diferencia, 2)} ºC)")
+print("Las veces que sube la temperatura:", dias_suben)
+
 
 
 
