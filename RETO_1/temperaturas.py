@@ -37,20 +37,31 @@ else:
 
 print("\n=== EVOLUCIÓN DÍA A DÍA ===")
 
-dias_suben = 0
+subidas = 0
+mayor_subida = 0
+dia_mayor = None
+
 for i in range(1, len(temperaturas)):
     diferencia = temperaturas[i] - temperaturas[i - 1]
 
     if diferencia > 0:
         tendencia = "🔺 sube"
-        dias_suben += 1
+        subidas += 1
     elif diferencia < 0:
         tendencia = "🔻 baja"
     else:
         tendencia = "➖ igual"
 
     print(f"Día {i} → Día {i+1}: {tendencia} ({round(diferencia, 2)} ºC)")
-print("Las veces que sube la temperatura:", dias_suben)
+
+    if diferencia > mayor_subida:
+        mayor_subida = diferencia
+        dia_mayor = i
+print("Las veces que sube la temperatura:", subidas)
+if dia_mayor is None:
+    print("La temperatura no subió ningún día.")
+else:
+    print(f"Mayor subida: Día {dia_mayor} → Día {dia_mayor+1} (+{round(mayor_subida, 2)} ºC)")
 
 
 print("\n=== ETIQUETAS ===")
@@ -65,5 +76,9 @@ for t in temperaturas:
 
     etiquetas.append((str(t),etiqueta))
 
-
 print(etiquetas)
+
+print("\n=== MAYOR SUBIDA ===")
+
+
+    
