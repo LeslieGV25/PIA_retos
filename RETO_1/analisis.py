@@ -43,3 +43,24 @@ def tendencia(a, b):
     # si no es ninguna de las dos (es 0) → devuelvo "igual"
     else:
         return "igual"
+
+#media de los dias cálidos
+def media_calidos(lista, umbral):
+    # preparo un contador de días que superan el umbral, empezando en 0
+    contador = 0
+    suma_calidos = 0
+    # recorro la lista
+    for t in lista:
+        # si la temperatura supera el umbral:
+        if t > umbral:
+            # sumo 1 al contador    
+            contador += 1
+            # añado la temperatura a la suma
+            suma_calidos +=  t
+    # al terminar el bucle: si el contador sigue en 0 → devuelvo None
+    if contador == 0:
+         return None
+    # si no → devuelvo la suma dividida entre el contador
+    else:
+        return suma_calidos / contador
+
