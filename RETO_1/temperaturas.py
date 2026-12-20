@@ -78,7 +78,6 @@ for t in temperaturas:
 
 print(etiquetas)
 
-print("\n=== MAYOR SUBIDA ===")
 
 
     
