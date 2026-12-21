@@ -64,3 +64,19 @@ def media_calidos(lista, umbral):
     else:
         return suma_calidos / contador
 
+def extraer_temperaturas(registros):
+    # preparo una lista vacía para guardar los números
+    valores = []
+    # recorro los registros (cada uno es un diccionario)
+    for registro in registros:
+        # saco el valor de la clave "temperatura" del registro y lo añado a la lista
+        valores.append(registro["temperatura"])
+    # al terminar el bucle, devuelvo la lista
+    return valores
+
+def filtrar_por_ciudad(registros, ciudad):
+    resultado = []
+    for registro in registros:
+        if registro["ciudad"] == ciudad:
+            resultado.append(registro)
+    return resultado
